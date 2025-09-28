@@ -1,0 +1,10 @@
+---
+# vars file for nginx
+nginx_user: nginx
+nginx_group: nginx
+listen_port: 80
+server_name: localhost
+document_root: /var/www/html
+index_files: index.html index.htm
+worker_processes: 1
+worker_connections: 1024

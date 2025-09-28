@@ -1,0 +1,43 @@
+---
+# tasks file for nginx
+- name: Create nginx group
+  group:
+    name: "{{ nginx_group }}"
+    state: present
+  
+- name: Create nginx user
+  user:
+    name: "{{ nginx_user }}"
+    state: present
+    system: yes        # mark as system account
+    shell: /sbin/nologin
+    create_home: no 
+    append: true
+    groups:
+      - "{{ nginx_group }}"
+
+- name: Install nginx
+  dnf:
+    name: nginx
+    state: present
+
+- name: Copy nginx configuration
+  template:
+    src: nginx.conf.j2
+    dest: /etc/nginx/nginx.conf
+    owner: "{{ nginx_user }}"
+    group: "{{ nginx_group }}"
+  notify: restart_nginx
+
+- name: Create nginx directory
+  file:
+    path: "{{ document_root }}"
+    state: directory
+    mode: "0755"
+    owner: "{{ nginx_user }}"
+    group: "{{ nginx_group }}"
+
+- name: Create nginx index.html file
+  copy:
+    src: files/index.html
+    dest: "{{ document_root }}/index.html"

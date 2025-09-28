@@ -1,0 +1,16 @@
+---
+plugin: amazon.aws.aws_ec2
+regions:
+- us-east-1
+hostnames:
+  - ip-address
+groups:
+  proxy: "'proxy' in tags.Type"
+filters:
+  tag:Type: proxy
+  instance-state-name : running
+cache: yes
+cache_plugin: jsonfile
+cache_timeout: 7200
+cache_connection: /tmp/aws_inventory
+cache_prefix: aws_ec2
